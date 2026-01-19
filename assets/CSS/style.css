@@ -1,0 +1,1056 @@
+body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; background:#fff; position: relative;}
+a { text-decoration: none; }
+/* Navbar link hover - TEDx Red */
+/* ---------- Navbar Base ---------- */
+.navbar {
+  background-color: #fff; /* زمینه سفید */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  padding: 0.8rem 1rem;
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+
+/* ---------- Navbar Scrolled ---------- */
+/* .navbar.scrolled {
+  background-color: #fff;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+} */
+.navbar-brand span { color:#e62b1e; font-weight:700;}
+/* ---------- Navbar Links ---------- */
+.navbar-nav .nav-link {
+  color: black;   
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  position: relative;
+  padding: 0.5rem 1rem;
+}
+/* ---------- Hover & Focus Effects ---------- */
+.navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background-color: #e62b1e;
+  left: 0;
+  bottom: -4px;
+  transition: width 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus {
+  color: #e62b1e;
+}
+
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link:focus::after {
+  width: 100%;
+}
+
+/* ---------- Active Link ---------- */
+.navbar-nav .nav-link.active {
+  color: #e62b1e;
+  font-weight: 700;
+}
+.navbar-nav .nav-link.active::after {
+  width: 100%;
+}
+/* ---------- Mobile Responsive ---------- */
+@media (max-width: 768px) {
+  .navbar-nav {
+    text-align: center;
+  }
+
+  .navbar-nav .nav-link {
+    padding: 0.75rem 0;
+
+  /* Active Link در موبایل */
+  .navbar-nav .nav-link.active {
+    color: #e62b1e;
+    font-weight: 700;
+    background-color: transparent;
+  }
+}
+}
+  /* Countdown Box Standard */
+/* #countdown {
+    display: inline-flex;
+    gap: 15px;
+    background: rgba(0,0,0,0.4);
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  }
+  
+  #countdown span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 1.5rem;
+  }
+  
+  #countdown span small {
+    font-size: 0.8rem;
+    color: #ffeaea;
+    text-transform: uppercase;
+  }
+  
+  @media (max-width: 576px) {
+    #countdown {
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px 15px;
+    }
+    #countdown span {
+      font-size: 1.2rem;
+    }
+    #countdown span small {
+      font-size: 0.7rem;
+    }
+  }  */
+
+  /* Hero  */
+ 
+.hero {
+  background: linear-gradient(135deg, #000000, #e62b1e 50%, #111111 90%);  color: #f8f9fa;
+  padding: 100px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+  .hero-title {
+    font-size: 4rem;
+    font-weight: 900;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    letter-spacing: 2px;
+    text-align: center;
+  }
+  /* افکت برای TEDx */
+.tedx { 
+  background: linear-gradient(45deg, #e62b1e, #ff6b6b);
+  -webkit-background-clip: text; 
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 5px rgba(230,43,30,0.5), 0 0 15px rgba(230,43,30,0.3);
+  animation: tedxGlow 3s ease-in-out infinite alternate;
+}
+
+/* افکت برای Shar e Naw */
+.shar { 
+  color: #fff; 
+  text-shadow: 0 0 5px rgba(255,255,255,0.3), 0 0 10px rgba(0,0,0,0.2);
+  opacity: 0;
+  animation: sharFade 3s ease-in-out forwards;
+  animation-delay: 1s; /* کمی با TEDx هماهنگ شود */
+}
+
+/* Glow animation برای TEDx */
+@keyframes tedxGlow {
+  0% { text-shadow: 0 0 5px rgba(230,43,30,0.3), 0 0 10px rgba(230,43,30,0.2); }
+  50% { text-shadow: 0 0 15px rgba(230,43,30,0.7), 0 0 25px rgba(230,43,30,0.5); }
+  100% { text-shadow: 0 0 5px rgba(230,43,30,0.3), 0 0 10px rgba(230,43,30,0.2); }
+}
+
+/* Fade-in و کمی حرکت برای Shar e Naw */
+@keyframes sharFade {
+  0% { opacity: 0; transform: translateY(10px); }
+  50% { opacity: 0.6; transform: translateY(5px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 576px) {
+  .tedx{
+font-size: 3rem;    
+}
+  .shar{
+    font-size: 2rem;
+  }
+}
+
+  /* Container Event next */
+  .next-event {
+    margin: 12px 0 12px 0 ;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px; /* فاصله بین Label و Status */
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 600;
+    flex-wrap: nowrap; /* دسکتاپ افقی */
+  }
+  
+  /* Label */
+  .next-label {
+    opacity: 0.9;
+  }
+  
+  /* Status badge */
+  .next-status {
+    display: block;
+    min-width: 120px;
+    max-width: 280px;
+    padding: 6px 14px;
+    text-align: center;
+    color: #fff;
+    border: 2px solid #e62b1e;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    animation: subtlePulse 2.5s infinite ease-in-out;
+  }
+  
+  /* Pulse animation */
+  @keyframes subtlePulse {
+    0%   { opacity: 0.6; }
+    50%  { opacity: 1; }
+    100% { opacity: 0.6; }
+  }
+  
+  /* MOBILE – زیر هم (ستون) */
+  @media (max-width: 576px) {
+    .next-event {
+      flex-direction: column; /* 👈 زیر هم می‌نشینند */
+      gap: 8px;
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+  
+    .next-status {
+      width: min(200px, 90%);
+      font-size: 0.7rem;
+      padding: 5px 12px;
+    }
+  
+    .next-label {
+      font-size: 0.95rem;
+    }
+  }
+  
+  /* Info Section */
+#info {
+  background: linear-gradient(180deg, #ffffff, #fafafa);
+  padding: 70px 30px;
+  border-radius: 24px;
+  margin-top: -70px; /* شناورتر روی Hero */
+  box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+  position: relative;
+  z-index: 3;
+}
+
+/* عنوان بخش */
+#info .section-title h2 {
+  font-weight: 800;
+  color: #e62b1e;
+  margin-bottom: 40px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* کارت‌های اطلاعات */
+#info .row > div {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 26px 16px;
+  transition: all 0.35s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+/* نوار ظریف TEDx در بالا */
+#info .row > div::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, #e62b1e, #ff6b6b);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Hover حرفه‌ای */
+#info .row > div:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(230,43,30,0.2);
+}
+
+#info .row > div:hover::before {
+  opacity: 1;
+}
+
+/* عنوان هر آیتم */
+#info .row h5 {
+  font-weight: 700;
+  margin-top: 14px;
+  margin-bottom: 6px;
+  font-size: 1rem;
+  color: #111;
+}
+
+/* توضیح */
+#info .row p {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* موبایل */
+@media (max-width: 768px) {
+  #info {
+    padding: 50px 20px;
+    margin-top: -50px;
+  }
+
+  #info .row > div {
+    padding: 22px 14px;
+  }
+  
+}
+
+
+ /* ---------------- SPEAKER CARD ---------------- */
+.speaker-card {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  text-align: center;
+  padding: 20px 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Hover Effect for Desktop */
+@media (hover: hover) and (pointer: fine) {
+  .speaker-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 18px 35px rgba(230,43,30,0.25);
+  }
+}
+
+/* Image Wrapper */
+.speaker-img-wrapper {
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #e62b1e;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover Effect for Desktop Image */
+@media (hover: hover) and (pointer: fine) {
+  .speaker-img-wrapper:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px rgba(230,43,30,0.5);
+  }
+}
+
+/* Image */
+.speaker-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Speaker Info */
+.speaker-info h5 {
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: black;
+  font-size: 1.1rem;
+}
+
+.speaker-info p {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Modal Image */
+.modal-img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border: 4px solid #e62b1e;
+  border-radius: 50%;
+  display: block;
+  margin: 0 auto 15px;
+}
+
+/* ---------------- MOBILE ADJUSTMENTS ---------------- */
+@media (max-width: 768px) {
+  .speaker-card {
+    padding: 15px 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  /* Touch effect instead of hover */
+  .speaker-card:active {
+    transform: scale(0.97);
+    box-shadow: 0 10px 25px rgba(230,43,30,0.2);
+  }
+
+  .speaker-img-wrapper {
+    width: 130px;
+    height: 130px;
+    border-width: 3px;
+  }
+
+  .modal-img {
+    width: 160px;
+    height: 160px;
+  }
+
+  .speaker-info h5 {
+    font-size: 1rem;
+  }
+
+  .speaker-info p {
+    font-size: 0.85rem;
+  }
+}
+
+/* ---------------- PANEL SECTION (Enhanced) ---------------- */
+#panel {
+  background: #fff;
+  padding: 60px 20px;
+  border-radius: 20px;
+  margin-top: 50px;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+  position: relative;
+  z-index: 2;
+}
+
+/* Section Title */
+#panel .section-title h2 {
+  font-weight: 800;
+  color: #e62b1e;
+  margin-bottom: 50px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* Panel Cards */
+.panel-card {
+  background: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 25px 20px;
+  text-align: center;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+/* Animated gradient top line (TEDx style) */
+.panel-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #e62b1e, #ff6b6b);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Hover effect desktop */
+@media (hover: hover) and (pointer: fine) {
+  .panel-card:hover {
+    transform: translateY(-12px) scale(1.05);
+    box-shadow: 0 20px 45px rgba(230,43,30,0.35);
+  }
+
+  .panel-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Touch / mobile hover simulation */
+@media (hover: none) and (pointer: coarse), (max-width: 768px) {
+  .panel-card:active {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 18px 40px rgba(230,43,30,0.25);
+  }
+
+  .panel-card:active::before {
+    opacity: 1;
+  }
+}
+
+/* Panel Image */
+.panel-card img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  border: 3px solid #e62b1e;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Hover effect for image */
+@media (hover: hover) and (pointer: fine) {
+  .panel-card img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(230,43,30,0.4);
+  }
+}
+
+/* Panel Titles & Text */
+.panel-card h6 {
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #111;
+  font-size: 1.1rem;
+}
+
+.panel-card p {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Panel Modals */
+#panel-modals .modal-img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #e62b1e;
+  margin-bottom: 15px;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+#panel-modals .modal-img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(230,43,30,0.4);
+}
+
+#panel-modals .modal-body p {
+  font-size: 0.95rem;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .panel-card {
+    padding: 20px 15px;
+    margin-bottom: 20px;
+  }
+
+  .panel-card img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .panel-card h6 {
+    font-size: 1rem;
+  }
+
+  .panel-card p {
+    font-size: 0.85rem;
+  }
+}
+
+/* ---------------- PERFORMERS SECTION ---------------- */
+#performers {
+  background: #fff;
+  padding: 60px 20px;
+  border-radius: 25px;
+  color: #333;
+}
+
+/* Section Title */
+#performers .section-title h2 {
+  font-weight: 900;
+  color: #e62b1e;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+/* Performer Card */
+.performer-card {
+  background: #f9f9f9;
+  border-radius: 20px;
+  padding: 25px 15px;
+  text-align: center;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+/* Performer Image */
+.performer-img-wrapper {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 3px solid #e62b1e;
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.performer-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Performer Name & Link */
+.performer-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-top: 10px;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.performer-link a {
+  color: #e62b1e;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.performer-link a:hover {
+  color: #ff6b6b;
+  transform: translateX(5px);
+}
+
+/* Hover effects desktop */
+@media (hover: hover) and (pointer: fine) {
+  .performer-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(230,43,30,0.35);
+    background: #fff5f5;
+  }
+
+  .performer-card:hover .performer-img-wrapper {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(230,43,30,0.6);
+  }
+}
+
+/* Touch effect mobile */
+@media (hover: none) and (pointer: coarse), (max-width: 768px) {
+  .performer-card:active {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 15px 35px rgba(230,43,30,0.3);
+  }
+
+  .performer-card:active .performer-img-wrapper {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px rgba(230,43,30,0.5);
+  }
+}
+
+/* Modal Image */
+.modal-img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #e62b1e;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.modal-img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 35px rgba(230,43,30,0.5);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .performer-card {
+    padding: 20px 10px;
+    margin-bottom: 20px;
+  }
+
+  .performer-img-wrapper {
+    width: 100px;
+    height: 100px;
+  }
+
+  .performer-name {
+    font-size: 1rem;
+  }
+  
+}
+
+  /*Support */
+.section-heading {
+  color: #e62b1e;
+  font-weight: 700;
+}
+
+.section-subtitle {
+  color: #555;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* کارت اصلی */
+.support-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 40px 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+
+/* hover فقط دسکتاپ */
+.support-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(230,43,30,0.25);
+}
+
+/* متن */
+.support-text {
+  font-size: 1.05rem;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+/* دکمه‌ها */
+.support-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.support-btn {
+  background: #e62b1e;
+  color: #fff;
+  padding: 12px 26px;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.support-btn i {
+  margin-right: 6px;
+}
+
+.support-btn:hover {
+  background: #c92318;
+  transform: scale(1.05);
+}
+
+/* دکمه دوم outline */
+.support-btn.outline {
+  background: transparent;
+  color: #e62b1e;
+  border: 2px solid #e62b1e;
+}
+
+.support-btn.outline:hover {
+  background: #e62b1e;
+  color: #fff;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .support-card {
+    padding: 25px 20px;
+  }
+
+  .support-actions {
+    flex-direction: column;
+  }
+
+  .support-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* افکت لمس موبایل */
+  .support-card:active {
+    box-shadow: 0 12px 30px rgba(230,43,30,0.3);
+    transform: scale(1.02);
+  }
+}
+
+/* Media & Partners Section */
+/* پایه کارت‌ها */
+.media-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 25px 20px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  min-height: 220px;
+}
+
+/* افکت hover دسکتاپ */
+.media-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(230, 43, 30, 0.25);
+}
+
+
+/* عنوان کارت */
+.media-card h5 {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* توضیح کارت */
+.media-card p {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 0;
+}
+
+/* MOBILE FOCUS */
+@media (max-width: 768px) {
+  .media-card {
+    min-height: 180px;
+    padding: 20px 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  }
+  .media-card:active {
+    transform: scale(0.97);
+    box-shadow: 0 12px 25px rgba(230, 43, 30, 0.2);
+  }
+  .media-card .icon i {
+    font-size: 1.8rem;
+  }
+  .media-card h5 {
+    font-size: 1rem;
+  }
+  .media-card p {
+    font-size: 0.85rem;
+  }
+}
+
+
+/* TEMPLATE CARD – Classic Style */
+.template-box {
+  background: linear-gradient(135deg, #fff, #ffeaea);
+  border-radius: 15px;
+  padding: 1rem;
+  box-shadow: 0 8px 20px rgba(230,43,30,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+}
+
+/* Hover Effect دسکتاپ */
+@media (hover: hover) and (pointer: fine) {
+  .template-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 25px rgba(230,43,30,0.2);
+  }
+}
+
+/* Header */
+.template-box h6 {
+  font-weight: 700;
+  color: #e62b1e;
+  margin-bottom: 8px;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Text Area */
+/* Template textarea – Pure White */
+.template-box textarea {
+  background: #ffffff !important;
+  color: #333;
+  border: 1.5px solid #e62b1e;
+}
+
+/* Buttons */
+.copy-btn,
+.template-box a.btn {
+  width: 48%;
+  padding: 0.35rem 0;
+  font-size: 0.85rem;
+  border-radius: 25px;
+  font-weight: 600;
+  border: 2px solid #e62b1e;
+  background-color: #fff;
+  color: #e62b1e;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.25s;
+  display: inline-block;
+  margin-right: 2%;
+}
+
+.copy-btn:hover,
+.template-box a.btn:hover {
+  background-color: #e62b1e;
+  color: #fff;
+  transform: scale(1.03);
+}
+
+/* موبایل */
+@media (max-width: 768px) {
+  .template-box {
+    padding: 1rem;
+  }
+  .copy-btn,
+  .template-box a.btn {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 8px;
+  }
+  .template-box textarea {
+    font-size: 0.8rem;
+  }
+}
+
+/* CONTACT SECTION */
+.contact-section {
+  background: #f9f9f9;
+}
+
+/* Card */
+.contact-card {
+  max-width: 850px;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* Inputs */
+.contact-input {
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  padding: 12px 15px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.contact-input:focus {
+  border-color: #e62b1e;
+  box-shadow: 0 0 0 0.15rem rgba(230,43,30,0.15);
+}
+
+/* Button */
+.contact-btn {
+  background: #e62b1e;
+  color: #fff;
+  padding: 12px 36px;
+  border-radius: 30px;
+  font-weight: 600;
+  border: none;
+  transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.contact-btn:hover {
+  background: #c81f15;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(230,43,30,0.35);
+}
+
+/* Labels */
+.form-label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #111;
+}
+
+/* Send Options */
+.send-options {
+  display: flex;
+  gap: 20px;
+  margin-top: 8px;
+}
+
+.send-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: #fff;
+}
+
+.send-option input {
+  accent-color: #e62b1e;
+}
+
+.send-option:hover {
+  border-color: #e62b1e;
+  box-shadow: 0 5px 15px rgba(230,43,30,0.15);
+}
+
+/* Success Message */
+.success-message {
+  display: none;
+  background: rgba(230,43,30,0.08);
+  color: #c81f15;
+  padding: 14px 18px;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .contact-card {
+    padding: 25px 20px;
+  }
+
+  .contact-btn {
+    width: 100%;
+  }
+
+  .send-options {
+    flex-direction: column;
+  }
+}
+.countdown { font-size:1.2rem; font-weight:600; margin-top:10px;}
+.section-title { margin-bottom:40px; text-align:center; }
+.support-box, .event-support { border-radius:10px; padding:20px; margin-top:20px; text-align:center;}
+.support-box { background:#f8f9fa;}
+.template-box:hover { transform: translateY(-5px); background:#ffeaea;}
+.card img { border-radius:50%; cursor:pointer; transition: transform 0.3s;}
+.card img:hover { transform: scale(1.05);}
+.event-support { background:#e62b1e; color:#fff; padding:30px; }
+@media(min-width:768px){ .hero h1{ font-size:3rem;} .hero h3{ font-size:1.5rem;} .countdown{font-size:1.5rem;}}
+
+
+
+
+
